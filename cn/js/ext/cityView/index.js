@@ -288,15 +288,20 @@ export async function install(app) {
     const tip = document.getElementById("tooltip");
     if (!tip) return;
     for (const s of tip.querySelectorAll("span.muted")) {
-      if (!/^點擊以開啟/.test(s.textContent)) continue;
-      if (hoverCity === cv.city) {
+      // Lines this observer has already rewritten end in 城市檢視. They must not match again: every rewrite
+      // notifies the observer once more, so a line that keeps matching would loop forever and freeze the page.
+      const m = /^點擊以開啟(.*)$/.exec(s.textContent);
+      if (!m || s.textContent.endsWith("城市檢視")) continue;
+      if (hoverCity === cv.city || (!hoverCity && m[1] === cv.city.name)) {
         const br = s.previousSibling;
         if (br && br.nodeName === "BR") br.remove();
         s.remove();
       } else {
-        s.textContent = s.textContent.replace(/^點擊以開啟(.*)$/, (_, n) => (n ? `點擊以開啟${n}的城市檢視` : "點擊以開啟城市檢視"));
+        const name = hoverCity?.name || m[1]; // any land hex opens the prefecture it belongs to
+        s.textContent = name ? `點擊以開啟${name}的城市檢視` : "點擊以開啟城市檢視";
       }
     }
+    tipObserver.takeRecords(); // drop the notifications caused by the edits above
   });
 
   // --- the mode ---------------------------------------------------------------------------------------------------
