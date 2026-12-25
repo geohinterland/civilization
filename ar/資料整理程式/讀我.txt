@@ -1,0 +1,4 @@
+整理資料用的 Python 程式，供查核，不需要執行。原始資料檔沒有附上，路徑為整理時的暫存位置。
+
+執行順序：shape（縣界）、rasters（海拔與土地覆蓋）、grid（六角格）、census（2022年普查）、agg（其他資料對齊到縣）、net（公路、鐵路與河流）、build（圖層與面板資料）、infra（電廠、港口、機場、遺產與基地）、missing（缺少的資料）、adapt（介面文字）、sources（資料來源）、font（字型子集）。
+common、geo、names、pdata 為共用程式與人工整理的名稱、地點資料；prosperity.js 是「繁榮與生活」顧問的程式。

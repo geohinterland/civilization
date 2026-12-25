@@ -1,0 +1,25 @@
+阿根廷文明：用策略遊戲看真實的阿根廷
+
+改作自 Andrej Karpathy 的 usaciv（https://karpathy.ai/usaciv/），依 MIT 授權改作，授權全文見 LICENSE.txt。非官方作品。
+程式與美術沿用原作並為阿根廷調整；資料改用阿根廷國家統計與普查局（INDEC）、農業、安全、民航、選務等機關的公開資料，以及聯合國拉美經委會、開放街圖、ESA WorldCover、Terrain Tiles、Natural Earth 等開放資料。
+各項資料的年份、來源網址與定義，見頁面右上角的「年鑑」；沒有的資料列在「年鑑 › 缺少的資料」。
+
+在自己的電腦上開啟
+1. 解壓縮後，在此資料夾開啟終端機，執行：python3 -m http.server 8000
+2. 用瀏覽器開啟 http://localhost:8000
+（直接按兩下 index.html 無法載入，因為瀏覽器會阻擋本機檔案的資料讀取。）
+
+放上網站
+把整個資料夾上傳到任何靜態網站空間（例如 GitHub Pages）即可，不需要編譯。
+
+領土爭議
+福克蘭群島（馬爾維納斯群島）由英國治理，阿根廷主張主權。本圖只畫出位置，不歸入任何一方，也沒有資料。南喬治亞、南桑威奇群島與南極在地圖範圍以外。
+
+資料授權
+統計資料：Fuente: INDEC，資料經本站加總與推估。省與縣的 GDP 為本站推估，不是官方數字。
+縣界：OCHA／IGN，CC BY-IGO，資料經修改。道路與鐵路：© 開放街圖貢獻者，ODbL（https://www.openstreetmap.org/copyright）；本作品由此整理的道路與鐵路資料（data/infrastructure.json）依 ODbL 提供。
+薪資、農業資料、土地覆蓋與全球電廠資料庫為 CC BY 4.0。Natural Earth 為公有領域。
+
+內含字型：Noto Serif TC 的子集（SIL Open Font License 1.1，見 fonts/OFL.txt）。
+
+「資料整理程式」資料夾是整理資料用的 Python 程式，供查核，不需要執行。

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>南非文明：用策略遊戲看真實的南非</title>
+  <meta name="claude:search" content="以《文明帝國》式的六角格策略地圖呈現真實的南非，213 個市鎮逐一可辨。可瀏覽人口、月薪、失業、非正式住屋、學歷、自來水、愛滋病毒、治安、語言、族群、選舉、金礦、鉑金、鑽石、煤電、核能、葡萄酒、跨省遷徙、港口機場、國家公園、世界遺產與軍事基地等公開資料。改作自 Andrej Karpathy 的 usaciv。">
+  <meta name="description" content="以 4X 策略地圖的風格繪製真實的南非：六角格地形、有產出的 213 個市鎮、圖層與資源，全部來自公開資料。">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%231f6b5a'/%3E%3Cpath fill='%23f8f0d8' d='M16 44h32v5H16zM16 40l-4-20 11 9 9-15 9 15 11-9-4 20z'/%3E%3C/svg%3E">
+  <!-- 南非版，改作自 Andrej Karpathy 的 usaciv（MIT 授權，https://karpathy.ai/usaciv/）。非官方作品。 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand" title="南非"><span class="brand-emblem" aria-hidden="true">✦</span><span class="brand-text">南非</span></div>
+    <div id="yields" class="yields" aria-label="全國產出"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="搜尋省與市鎮" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="搜尋省與市鎮（/ 或 Ctrl K）">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="分享此畫面" title="分享：複製連結或下載圖片"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="鍵盤與滑鼠操作說明" title="說明（?）"></button>
+      <button id="btn-pedia" class="btn" aria-label="開啟年鑑" title="每個數字的意義與來源"></button>
+    </div>
+  </header>
+
+  <canvas id="map" role="img" aria-label="南非六角格地圖"></canvas>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="詳細資料"></aside>
+
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="選擇圖層"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="圖層圖例"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="地圖圖層">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="地塊上的資源（R）" title="顯示或隱藏地塊上的資源（R）" hidden></button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+    </div>
+  </div>
+
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="小地圖：點擊即可跳至該處" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="顯示小地圖"></button>
+
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="搜尋結果" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="分享" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="全國報告" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="年鑑">
+      <button class="close icon-btn" data-close aria-label="關閉年鑑">✕</button>
+      <nav id="pedia-nav" aria-label="年鑑頁面"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <div id="loading">正在勘查這片土地…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
